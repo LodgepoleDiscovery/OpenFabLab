@@ -48,6 +48,9 @@ tools/orcaslicer/orca-slicer           # GUI (needs WSLg / an X server)
 scripts/new-project.sh desk-organizer "Desk Organizer"
 ```
 
+## Contributors
+- [mikewise](https://github.com/mikewise): design and development of the Lodgepole Discovery projects
+
 ## License and attribution
 Designs, documentation and code by Lodgepole Discovery are licensed under CC BY 4.0 (see `LICENSE`).
 When you use or adapt one, credit it, for example: "Based on <project> by Lodgepole Discovery,
