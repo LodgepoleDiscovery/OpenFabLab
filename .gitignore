@@ -1,0 +1,24 @@
+# OrcaSlicer binaries (re-create with tools/orcaslicer/install.sh)
+tools/orcaslicer/*.AppImage
+tools/orcaslicer/app/
+tools/orcaslicer/hostlibs/
+tools/orcaslicer/datadir/
+tools/orcaslicer/result.json
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Scratch slicing output for models outside projects/
+output/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*.FCBak
+*.blend1
+
+# Sliced output: the lab prints on Bambu Lab printers, so only the .3mf is kept (it holds the sliced plate)
+*.gcode

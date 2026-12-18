@@ -1,0 +1,31 @@
+{
+ "models": [
+  "projects/bottle-tilt-stand-250ml/stl/bottle-tilt-stand-250ml.stl"
+ ],
+ "printer": "Bambu Lab P2S 0.4 nozzle",
+ "process": "0.20mm Standard @BBL P2S",
+ "filaments": [
+  "Generic PLA @BBL P2S"
+ ],
+ "overrides": {
+  "curr_bed_type": "Textured PEI Plate",
+  "wall_loops": 4,
+  "sparse_infill_density": "30%",
+  "sparse_infill_pattern": "gyroid"
+ },
+ "arrange": true,
+ "orient": false,
+ "scale": null,
+ "rotate": [
+  null,
+  null,
+  null
+ ],
+ "copies": null,
+ "estimates": {
+  "time": "5h 13m 17s",
+  "filament_g": 142.59,
+  "filament_cm3": 114.99,
+  "sliced": "2026-11-17"
+ }
+}

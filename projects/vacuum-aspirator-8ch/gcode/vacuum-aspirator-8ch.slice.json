@@ -1,0 +1,24 @@
+{
+  "models": [
+    "projects/vacuum-aspirator-8ch/stl/8_channel_vacuum_aspirator.stl"
+  ],
+  "printer": "Bambu Lab P2S 0.4 nozzle",
+  "process": "0.20mm Standard @BBL P2S",
+  "filaments": [
+    "Generic PLA @BBL P2S"
+  ],
+  "overrides": {
+    "curr_bed_type": "Textured PEI Plate",
+    "sparse_infill_density": "50%",
+    "wall_loops": 3
+  },
+  "arrange": true,
+  "orient": false,
+  "scale": null,
+  "rotate": [
+    null,
+    null,
+    null
+  ],
+  "copies": null
+}

@@ -1,0 +1,36 @@
+name: 15ml Conical Tube Rack (4x8)
+slug: conical-rack-15ml           # must match the folder name
+status: prototyping          # idea | designing | prototyping | done | archived
+type: [laser-cut]           # 3d-print, laser-cut, cnc, ...
+tags: [lab, acrylic, tube-rack, falcon-tube, tab-and-slot, snap-fit, braced]
+created: 2026-10-16
+description: >
+  Laser-cut acrylic rack holding 32 x 15 ml conical (Falcon-style) tubes in a 4x8 grid, single tube plate.
+  Tab-and-slot with snap latches and X-braced side walls, no glue or hardware; generated parametrically by cad/rack.py (lib/tube_rack.py).
+
+# Laser cutting
+laser:
+  material: 3mm cast acrylic
+  sheet_mm: [472, 234]      # all 6 parts nest on one sheet this size (plus margin)
+  kerf_mm: 0.2              # measured 2026-11-12 on the lab laser (3 mm acrylic); set in cad/rack.py
+  fit_mm: 0.05
+  generator: cad/rack.py    # wrapper for lib/tube_rack.py; uv run cad/rack.py --thickness <measured> --kerf <measured>
+  model:                    # generated 3D assembly, for viewing
+    step: cad/conical-rack-15ml.step
+    stl: stl/conical-rack-15ml-assembly.stl
+    glb: images/conical-rack-15ml.glb
+  parts:
+    - file: svg/conical-rack-15ml.svg
+      qty: 1
+      notes: >
+        One sheet with all parts: top plate (32 holes, no labels), base plate (8 mm tip
+        seats), 2 end panels with snap latches, 2 X-braced side braces. Red #FF0000 = cut; no engraving.
+
+# Purchased parts / hardware
+bom:
+  - item: 3 mm cast acrylic sheet, >= 480 x 240 mm
+    qty: 1
+    source: ""
+
+links: []                   # source/inspiration URLs
+related: [conical-rack-50ml-single, conical-rack-50ml]   # same design for 50 ml tubes

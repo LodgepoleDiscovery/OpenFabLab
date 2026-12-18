@@ -1,0 +1,36 @@
+name: My Project
+slug: my-project            # must match the folder name
+status: idea                # idea | designing | prototyping | done | archived
+type: [3d-print]            # 3d-print, laser-cut, cnc, ...
+tags: []
+created: YYYY-MM-DD
+description: >
+  One or two sentences on what this is and why.
+
+# 3D printing
+print:
+  printer: ""               # OrcaSlicer printer profile name
+  process: ""               # e.g. "0.20mm Standard @Creality Ender3V3KE"
+  filaments: []             # one per extruder
+  overrides: {}             # slicer setting overrides, e.g. {sparse_infill_density: "25%"}
+  parts:                    # one entry per printed part
+    - file: stl/part.stl
+      qty: 1
+      notes: ""
+
+# Laser cutting
+laser:
+  material: ""              # e.g. 3mm birch plywood
+  kerf_mm: null
+  parts:
+    - file: svg/part.svg
+      qty: 1
+      notes: ""
+
+# Purchased parts / hardware
+bom: []
+#  - item: M3x8 socket head screw
+#    qty: 4
+#    source: ""
+
+links: []                   # source/inspiration URLs

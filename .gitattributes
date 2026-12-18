@@ -1,0 +1,9 @@
+# Large binary design files: consider `git lfs install` and uncommenting these.
+# *.stl  filter=lfs diff=lfs merge=lfs -text
+# *.3mf  filter=lfs diff=lfs merge=lfs -text
+# *.step filter=lfs diff=lfs merge=lfs -text
+# *.gcode filter=lfs diff=lfs merge=lfs -text
+*.stl  binary
+*.3mf  binary
+*.step binary
+*.glb  binary

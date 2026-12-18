@@ -1,0 +1,16 @@
+[project]
+name = "orcaslicer-mcp"
+version = "0.1.0"
+description = "MCP server that drives the OrcaSlicer CLI to slice models into G-code"
+requires-python = ">=3.11"
+dependencies = ["mcp>=2.3"]
+
+[project.scripts]
+orcaslicer-mcp = "orcaslicer_mcp.server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/orcaslicer_mcp"]

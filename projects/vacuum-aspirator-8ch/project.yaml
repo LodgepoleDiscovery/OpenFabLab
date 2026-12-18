@@ -1,0 +1,44 @@
+name: 8-Channel Vacuum Aspirator (Marco_3D_models, Printables 100192)
+slug: vacuum-aspirator-8ch  # must match the folder name
+status: prototyping         # idea | designing | prototyping | done | archived
+type: [3d-print]            # 3d-print, laser-cut, cnc, ...
+tags: [lab, aspirator, vacuum, 96-well, external-design]
+created: 2026-10-23
+description: >
+  Third-party design (not ours): 8-channel vacuum aspirator adapter for 96-well plates by Marco (Marco_3D_models /
+  marcociro1970, "cyrus" on Thingiverse). Printables says CC0; bundled files say CC BY 3.0, so we credit the designer.
+source:
+  url: https://www.printables.com/model/100192-8-channel-vacuum-aspirator
+  also: [https://3d.nih.gov/entries/3DPX-003200, https://www.thingiverse.com/thing:1486294]
+  author: Marco (Marco_3D_models; marcociro1970; cyrus)
+  license: CC0 per Printables and NIH 3D; CC BY 3.0 per the bundled Thingiverse files (attribution given)
+  downloaded: 2026-10-23
+  modified: false
+
+# 3D printing
+print:
+  printer: "Bambu Lab P2S 0.4 nozzle"
+  process: "0.20mm Standard @BBL P2S"
+  filaments: ["Generic PLA @BBL P2S"]
+  overrides: {curr_bed_type: "Textured PEI Plate", sparse_infill_density: "50%", wall_loops: 3}
+  parts:
+    - file: stl/8_channel_vacuum_aspirator.stl
+      qty: 1
+      3mf: gcode/vacuum-aspirator-8ch.3mf
+      notes: "all 4 parts on one plate, as modelled; ~1h05m, 17 g PLA"
+
+# Purchased parts / hardware
+bom:
+  - item: M3 x 12-16 mm screw, self-tapping into the 2.8 mm holes (size estimated; designer doesn't say)
+    qty: 1
+    source: ""
+  - item: Vacuum tubing, ~6-8 mm I.D., to the pump / trap
+    qty: 1
+    source: ""
+  - item: 200 ul pipette tips (8 per use)
+    qty: 8
+    source: ""
+
+links:
+  - https://www.printables.com/model/100192-8-channel-vacuum-aspirator
+  - https://3d.nih.gov/entries/3DPX-003200

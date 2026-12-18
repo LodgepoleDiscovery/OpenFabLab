@@ -1,0 +1,23 @@
+{
+  "models": [
+    "projects/gl45-tubing-caps/stl/gl45_screw_cap_tubing_holder_46mm-upright.stl"
+  ],
+  "printer": "Bambu Lab P2S 0.4 nozzle",
+  "process": "0.20mm Standard @BBL P2S",
+  "filaments": [
+    "Generic PLA @BBL P2S"
+  ],
+  "overrides": {
+    "curr_bed_type": "Textured PEI Plate",
+    "wall_loops": 3
+  },
+  "arrange": true,
+  "orient": false,
+  "scale": null,
+  "rotate": [
+    null,
+    null,
+    null
+  ],
+  "copies": null
+}

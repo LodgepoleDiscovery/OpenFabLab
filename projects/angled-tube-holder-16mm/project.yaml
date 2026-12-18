@@ -1,0 +1,35 @@
+name: Angled Tube Holder for 16mm Culture Tubes (Arcadia, Printables 1388481)
+slug: angled-tube-holder-16mm   # must match the folder name
+status: prototyping         # idea | designing | prototyping | done | archived
+type: [3d-print]            # 3d-print, laser-cut, cnc, ...
+tags: [lab, tube-rack, culture-tube, incubator, external-design]
+created: 2026-10-22
+description: >
+  Third-party design (not ours): rack holding 16 mm culture tubes at 40 degrees in a shaking incubator, by Ben
+  Braverman (Arcadia Science) on Printables. CC BY 4.0 (credit the designer).
+source:
+  url: https://www.printables.com/model/1388481-angled-tube-holder-for-16mm-culture-tubes
+  author: Ben Braverman (Arcadia Science)
+  license: CC BY 4.0
+  downloaded: 2026-10-22
+  modified: false           # STLs as downloaded; tube_rack-on-side.stl is a rotated copy for print orientation
+
+# 3D printing
+print:
+  printer: "Bambu Lab P2S 0.4 nozzle"
+  process: "0.20mm Standard @BBL P2S"
+  filaments: ["Generic PLA @BBL P2S"]
+  overrides: {curr_bed_type: "Textured PEI Plate", sparse_infill_density: "15%", sparse_infill_pattern: grid}
+  parts:
+    - file: [stl/tube_rack-on-side.stl, stl/40_deg_tube_rack_base.stl]
+      qty: 1
+      3mf: gcode/angled-tube-holder-16mm.3mf
+      notes: "rack (on its side) + 40 degree base on one plate; ~6h16m, 226 g PLA"
+
+# Purchased parts / hardware
+bom: []
+
+links:
+  - https://www.printables.com/model/1388481-angled-tube-holder-for-16mm-culture-tubes
+  - https://doi.org/10.57844/arcadia-ybvc-e6zm
+  - https://creativecommons.org/licenses/by/4.0/

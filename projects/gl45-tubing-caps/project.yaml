@@ -1,0 +1,43 @@
+name: GL45 Screw Caps for Tubing (mpfisterer, Printables 1085336 + 1085343)
+slug: gl45-tubing-caps      # must match the folder name
+status: prototyping         # idea | designing | prototyping | done | archived
+type: [3d-print]            # 3d-print, laser-cut, cnc, ...
+tags: [lab, bottle-cap, gl45, tubing, fplc, external-design]
+created: 2026-10-23
+description: >
+  Third-party designs (not ours): GL45 screw caps for lab glass bottles with grommets for tubing, one for a single
+  4.6 mm (3/16") tube and one for three 1/16" tubes (FPLC buffer inlets), by mpfisterer on Printables. CC BY 4.0.
+source:
+  - url: https://www.printables.com/model/1085336-gl45-screw-cap-for-46mm-tubing
+    author: mpfisterer
+    license: CC BY 4.0
+    downloaded: 2026-10-23
+  - url: https://www.printables.com/model/1085343-gl45-screw-cap-for-3x-116-tubing
+    author: mpfisterer
+    license: CC BY 4.0
+    downloaded: 2026-10-23
+modified: false             # STLs/CAD as downloaded; *-upright.stl are rotated copies for print orientation
+
+# 3D printing
+print:
+  printer: "Bambu Lab P2S 0.4 nozzle"
+  process: "0.20mm Standard @BBL P2S"
+  filaments: ["Generic PLA @BBL P2S"]
+  overrides: {curr_bed_type: "Textured PEI Plate", wall_loops: 3}
+  parts:
+    - file: stl/gl45_screw_cap_tubing_holder_46mm-upright.stl
+      qty: 1
+      3mf: gcode/gl45-cap-4.6mm.3mf
+      notes: "1 x 4.6 mm (3/16\") tubing; top down; ~1h03m, 24 g PLA"
+    - file: stl/gl45_screw_cap_tubing_holder_3x1_16-upright.stl
+      qty: 1
+      3mf: gcode/gl45-cap-3x1-16in.3mf
+      notes: "3 x 1/16\" tubing; top down; ~1h05m, 24 g PLA"
+
+# Purchased parts / hardware
+bom: []
+
+links:
+  - https://www.printables.com/model/1085336-gl45-screw-cap-for-46mm-tubing
+  - https://www.printables.com/model/1085343-gl45-screw-cap-for-3x-116-tubing
+  - https://creativecommons.org/licenses/by/4.0/

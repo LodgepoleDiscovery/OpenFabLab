@@ -1,0 +1,25 @@
+{
+  "models": [
+    "projects/angled-tube-holder-16mm/stl/tube_rack-on-side.stl",
+    "projects/angled-tube-holder-16mm/stl/40_deg_tube_rack_base.stl"
+  ],
+  "printer": "Bambu Lab P2S 0.4 nozzle",
+  "process": "0.20mm Standard @BBL P2S",
+  "filaments": [
+    "Generic PLA @BBL P2S"
+  ],
+  "overrides": {
+    "curr_bed_type": "Textured PEI Plate",
+    "sparse_infill_density": "15%",
+    "sparse_infill_pattern": "grid"
+  },
+  "arrange": true,
+  "orient": false,
+  "scale": null,
+  "rotate": [
+    null,
+    null,
+    null
+  ],
+  "copies": null
+}

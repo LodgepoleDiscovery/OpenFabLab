@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="300.73mm" height="225.27mm" viewBox="0 0 300.73 225.27">
+<title>Blue transilluminator-clear, 3.0 mm</title>
+<g fill="none" stroke-width="0.1">
+<g id="clear-top">
+<path stroke="#FF0000" d="M299.730,224.270 L1.000,224.270 L1.000,1.000 L299.730,1.000 Z"/>
+<circle stroke="#FF0000" cx="42.635" cy="218.915" r="1.625"/>
+<circle stroke="#FF0000" cx="42.635" cy="6.355" r="1.625"/>
+<circle stroke="#FF0000" cx="182.635" cy="218.915" r="1.625"/>
+<circle stroke="#FF0000" cx="182.635" cy="6.355" r="1.625"/>
+<circle stroke="#FF0000" cx="283.095" cy="218.915" r="1.625"/>
+<circle stroke="#FF0000" cx="283.095" cy="6.355" r="1.625"/>
+<path stroke="#0000FF" d="M216.635,216.635 L216.635,8.635 L8.635,8.635 L8.635,216.635 Z"/>
+</g>
+</g>
+</svg>

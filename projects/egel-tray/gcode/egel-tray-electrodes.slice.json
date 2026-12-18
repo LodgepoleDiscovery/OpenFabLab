@@ -1,0 +1,25 @@
+{
+  "models": [
+    "projects/egel-tray/stl/egel-tray-electrode-a.stl",
+    "projects/egel-tray/stl/egel-tray-electrode-b.stl",
+    "projects/egel-tray/stl/egel-tray-electrode-cap.stl",
+    "projects/egel-tray/stl/egel-tray-electrode-cap.stl"
+  ],
+  "printer": "Bambu Lab P2S 0.4 nozzle",
+  "process": "0.20mm Standard @BBL P2S",
+  "filaments": [
+    "Generic PETG @BBL P2S"
+  ],
+  "overrides": {
+    "curr_bed_type": "Textured PEI Plate"
+  },
+  "arrange": true,
+  "orient": false,
+  "scale": null,
+  "rotate": [
+    null,
+    null,
+    null
+  ],
+  "copies": null
+}
