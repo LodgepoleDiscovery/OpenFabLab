@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "orcaslicer": {
+      "command": "uv",
+      "args": ["run", "--directory", "tools/orcaslicer-mcp", "orcaslicer-mcp"]
+    }
+  }
+}

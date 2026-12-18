@@ -20,5 +20,5 @@ Thumbs.db
 *.FCBak
 *.blend1
 
-# Sliced output: the lab prints on Bambu Lab printers, so only the .3mf is kept (it holds the sliced plate)
+# Sliced output: we print on Bambu Lab printers, which re-slice every job, so only the unsliced .3mf is kept
 *.gcode
