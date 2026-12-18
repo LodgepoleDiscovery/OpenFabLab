@@ -5,26 +5,21 @@
 # ///
 """3D-printed electrode holders for the egel-tray: a platinum wire in the gel face and a 4 mm banana socket.
 
-They replace the laser-cut electrode plates (foil tape and an alligator clip). Each holder straddles the side walls
-like the plates: a bar on the wall tops, an ear outside each wall, the body hanging in the buffer reservoir. It sits
-at the outer end of its reservoir, back face against the window's end, and lifts straight out.
+Each holder straddles the side walls like the end plates: a bar on the wall tops, an ear outside each wall, the
+body hanging in the buffer reservoir. It sits at the outer end of its reservoir, back face against the window's end,
+and lifts straight out.
 
-V2 (2026-11-25, after the first print):
   - The socket runs along the tray (along the run), in a long boss outboard of one side wall, and the plug goes in
-    from the tray's end, like a normal gel box. V1 had it across the tray, in a pocket too short for the socket
-    with its lug straight, and a teardrop hole that let it sag.
-  - Built for the 3-spacer tray by default (that's the one that was cut). V1 was generated for 2 spacers, so its
-    boss landed on the stack 2.6 mm early and held the holder up off the floor. The boss now clears the stack by
-    --boss-gap.
+    from the tray's end, like a normal gel box.
+  - Built for the 3-spacer tray by default. The boss clears the spacer stack by --boss-gap.
   - The socket's whole length fits straight in the pocket (--socket-l behind the flange, lug included). Its thread
     passes through a clearance hole in --panel of PETG and the socket's own nut clamps it. The nut drops into a slot
     behind the panel (open at the top, under the cap) whose sides hold its flats, so it can't turn: tighten by
-    turning the socket by its lug. The first V2 print had an undersized hole for the thread to cut
-    into, and it was too tight.
+    turning the socket by its lug.
   - The block round the panel and nut slot hangs outside the tray, down to just above the bench, and its face
     drops over the tray's outer end (the lip), so pushing the plug in can't slide the holder toward the gel;
     pulling it out presses the back face against the window's end. Lifting is free, and the slots over the side
-    walls are open end to end (an earlier V2 draft hooked the wall ends and closed them off).
+    walls are open end to end.
 
 Wire: in a channel recessed into the gel face (--wire-v up), between notches in the body's bottom edge; through the
 socket-side notch to the back, up a groove on the back face, along a slot in the top of the bar over the wall, into
@@ -39,8 +34,7 @@ its top face (bar and boss on the plate), no supports.
   uv run cad/electrode3d.py --socket-l 26 --hole-d 8.1
 
 Outputs: stl/<name>-electrode-a.stl, -b.stl, -cap.stl, images/<name>-electrode.png
-(Uses manifold3d. comb3d.py avoids it because Smart App Control blocks its DLL on the Windows lab PC; run this one
-under WSL.)
+(Uses manifold3d.)
 """
 import argparse
 import math

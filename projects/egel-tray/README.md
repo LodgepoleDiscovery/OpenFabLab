@@ -1,40 +1,39 @@
-# Open-top Agarose Gel Tray (cast flat, tape electrodes)
+# Open-top Agarose Gel Tray (cast flat, platinum electrodes)
 
-A laser-cut acrylic tray for casting and running a small agarose gel flat, with foil-tape electrodes standing in
-buffer reservoirs at each end. It replaces the upright [egel-cassette](../egel-cassette) (branch
-`feat/egel-cassette-gasket-3mm`), whose front plate had to seal around the comb's wells. Laser-cut edges are
+A laser-cut acrylic tray for casting and running a small agarose gel flat, with printed platinum-wire electrode
+holders (4 mm banana sockets) standing in buffer reservoirs at each end, and printed combs. It replaces the upright
+[egel-cassette](../egel-cassette), whose front plate had to seal around the comb's wells. Laser-cut edges are
 tapered, so that never sealed. Here the gel is poured from the top and the wells are formed from above, so no
 acrylic has to seal around a well.
 
 ![top and end views](images/egel-tray.png)
 
 ## Parts
-Main sheet, 2.63 mm: `svg/egel-tray.svg` (2 spacers) or `svg/egel-tray-3spacer.svg` (3 spacers, deeper
-reservoirs). Combs: printed (below); `svg/egel-tray-combs.svg` is the laser-cut alternative for 1 mm acrylic. Red = cut. No engraving.
+Laser-cut, 2.63 mm clear cast acrylic: `svg/egel-tray.svg`: back plate, 3 spacer frames, 2 side walls, 6 end plates
+(the counts are options: `--spacers`, `--end-plates`). Red = cut. No engraving. Printed in PETG: 2 electrode holders,
+2 caps and 4 combs (below).
 
 | Part | Qty | What it does |
 |------|-----|--------------|
 | Back plate | 1 | Floor of the gel and the reservoirs |
-| Spacer frame | 2 (or 3) | Window = gel width + a side wall each side, with a notch at each corner for the wall ends. The stack sets the reservoir depth (5.26 mm, or 7.89 mm with 3) |
-| Side wall | 2 | 14 mm tall, stand on the back plate along the window's long edges. They keep the gel's sides straight and stick up above the stack to carry the comb and plates |
-| End plate | 2 | Dam the ends of the gel while it sets, then come out. The space they leave is the buffer reservoir |
-| Electrode plate | 2 | Stand in the reservoirs for the run and carry the foil tape |
-| Comb, 8-well / 4-well | 2 + 2 | Rest on the wall tops; teeth (13 mm) stop 1 mm above the back plate. 8 x 6 mm or 4 x 15 mm wells on the 9 mm multichannel pitch, plus a 2.8 mm ladder well each side; cut from **1 mm** acrylic, so the wells are 1 mm along the run. The comb kerf (0.2) is a guess until 1 mm is tested |
+| Spacer frame | 3 | Window = gel width + a side wall each side, with a notch at each corner for the wall ends. The stack sets the reservoir depth (7.89 mm) |
+| Side wall | 2 | 14 mm tall, stand on the back plate along the window's long edges. They keep the gel's sides straight and stick up above the stack to carry the combs, end plates and electrode holders |
+| End plate (gel buffer blocker) | 6 | Dam the ends of the gel while it sets, then come out. The space they leave is the buffer reservoir. Two per gel; the spares let you cast shorter gels or replace a worn one |
+| Electrode holder (printed) | 2 | Platinum wire on the gel face, 4 mm banana socket; one at the outer end of each reservoir |
+| Comb, 8-well / 4-well (printed) | 2 + 2 | Rest on the wall tops; teeth (13 mm) stop 1 mm above the back plate. 8 x 6 mm or 4 x 15 mm wells on the 9 mm multichannel pitch, plus a 2.8 mm ladder well each side; teeth 1 mm thick, so the wells are 1 mm along the run |
 
-End plates, electrode plates and combs all **straddle the side walls**: a bar across the top rests on the wall tops,
+End plates, electrode holders and combs all **straddle the side walls**: a bar across the top rests on the wall tops,
 and an ear hangs down outside each wall. So they slide to any position along the run.
 
 Default sizes: gel 89 mm wide x 70 mm long, 15 mm reservoir at each end, frame 118.5 x 124 mm.
 
-## Printed combs (instead of the laser-cut ones)
-The 1 mm "acrylic" for the laser-cut combs turned out to be a polycarbonate-like diffuser sheet: it browned,
-bubbled and smoked yellow. So the combs are printed in PETG from `cad/comb3d.py`:
+## Printed combs
+Printed in PETG from `cad/comb3d.py`:
 `stl/egel-tray-comb-8-well.stl` and `stl/egel-tray-comb-4-well.stl`, **print 2 of each**.
 
 ![printed combs](images/egel-tray-combs-print.png)
 
-- Same outline as the laser-cut comb: bar on the wall tops, an ear outside each wall, teeth 13 mm long, stopping
-  1 mm above the back plate.
+- Bar on the wall tops, an ear outside each wall, teeth 13 mm long, stopping 1 mm above the back plate.
 - **Teeth 1.0 mm** thick (`--comb-t`), the wells' length along the run.
 - **Head 5 mm** thick (`--head-t`), centred on the teeth: the bar, the ears, and the top 4 mm of the teeth (10-14 mm
   above the floor). It rests on 5 mm of each wall top and hugs 5 mm of each wall's side, so the comb stands square to
@@ -43,37 +42,20 @@ bubbled and smoked yellow. So the combs are printed in PETG from `cad/comb3d.py`
   on the plate, no supports, and each tooth's thickness is printed in XY.
 - `python cad/comb3d.py --comb-t 1.5 --head-t 6` for thicker wells or head. It takes the same options as tray.py.
 
-## Electrode plates
-Foil tape (6 mm) runs along the bottom of the plate's **gel side**, wraps round the 45° notch at one bottom corner,
-and runs up the **back** and out of the top for the clip. Folding tape over a 45° edge turns it 90°, so it goes
-from running along the plate to running up it. The notch edge is 11.3 mm, which leaves 6 mm tape a 1 mm margin
-each side. The lead is behind the plate, so only the strip facing the gel carries current into it, evenly
-across all lanes.
-
-- The tape is 1-7 mm above the back plate. With 2 spacers the reservoir holds 5.26 mm of buffer, so the top of
-  the tape strip is above the buffer. Use 3 spacers, or fill the buffer above the stack (the walls and end of
-  the frame hold it), if that matters.
-- Electrode materials: see [Which metal where](#which-metal-where) below. Copper must not be the anode.
-
 ## Printed electrode holders (platinum wire, 4 mm banana socket)
-Replace the laser-cut electrode plates, the tape and the alligator clips. Each holder straddles the walls like the
-plates (bar on the wall tops, an ear outside each wall) and sits at the outer end of its reservoir. It lifts straight
-out. Generated by `cad/electrode3d.py` for the **3-spacer** tray (manifold3d; run it under WSL, not on the Windows
-lab PC).
+Each holder straddles the walls like the end plates (bar on the wall tops, an ear outside each wall) and sits at
+the outer end of its reservoir. It lifts straight out. Generated by `cad/electrode3d.py` (needs manifold3d) for the
+3-spacer tray.
 
 ![electrode holder](images/egel-tray-electrode.png)
-
-**V2 (2026-11-25), after printing V1:** V1 was generated for the 2-spacer tray, so on the 3-spacer tray its socket
-boss landed on the frame 2.6 mm early and held the holder off the floor. Its pocket was also too short for the socket
-with the lug straight, and the teardrop hole let the socket sag. V2 turns the socket 90°, to run along the tray.
 
 - **Socket:** a 4 mm banana panel socket (M8 thread, 10.5 x 3 mm flange, 6.68 mm sleeve, 4.8 mm lug, 28.3 mm long;
   the red/black 5+5 pack) lies **along the run** in a long boss outboard of one side wall. The plug goes in from the
   tray's end, as on a normal gel box. The flange sits 10.6 mm past the tray's end. The whole socket fits straight,
   lug included (`--socket-l 25.3` behind the flange). The thread (7.74 mm measured across the crests) passes
   through an **8.4 mm clearance hole** in a 4 mm panel, and the socket's own **nut** clamps it from behind. The nut
-  sits in a slot that holds its flats (open at the top, under the cap), so you tighten by turning the socket. The first V2 print had a 7.6 mm hole for the thread to cut
-  into, and it was too tight. The boss top is flush with the bar, 22 mm above the back plate.
+  sits in a slot that holds its flats (open at the top, under the cap), so you tighten by turning the socket. The
+  boss top is flush with the bar, 22 mm above the back plate.
 - **Floor:** the boss clears the spacer stack by 0.6 mm, so the bar on the wall tops sets the height and the body
   hangs 0.3 mm above the back plate.
 - **Why it stays put:** the block round the panel and nut slot hangs outside the tray, down to 0.5 mm above the
@@ -110,25 +92,19 @@ with the lug straight, and the teardrop hole let the socket sag. V2 turns the so
    solder (platinum takes ordinary rosin-core solder).
 3. **Seal the wire path with epoxy:** fill the back groove and the top slot (it runs under the cap's ledge), and dab
    the wrapped far end. Pull the wire snug before it sets so it lies flat in the channel. Only the wire in the
-   channel should touch buffer: wet brass or solder at the anode dissolves into the gel, the same way the copper
-   tape did. The pocket is outside the reservoir, above the frame, so it only needs covering, not sealing.
+   channel should touch buffer: wet brass or solder at the anode dissolves into the gel. The pocket is outside the reservoir, above the frame, so it only needs covering, not sealing.
 4. Press the cap in. It covers the lug and joint, which are at the supply voltage during a run.
 
-Options: `--spacers 2` for the 2-spacer tray; `--socket-l`, `--hole-d`, `--panel`, `--nut-af`, `--nut-fit`, `--nut-l` for a different socket; `--wire-v`,
+Options: `--socket-l`, `--hole-d`, `--panel`, `--nut-af`, `--nut-fit`, `--nut-l` for a different socket; `--wire-v`,
 `--body-t`, `--channel-d`; `--lip-gap`, `--end-gap`; `--rib`, `--rail-fit`, `--lid-fit` tune the cap's fit.
 
-### Which metal where
+### Polarity
 In electrophoresis, **red = + = anode** and **black = − = cathode**; DNA runs toward red, so the wells go at the black
-end. The anode oxidises: anything there that can dissolve does. The cathode only makes hydrogen and is protected
-while current flows.
-- **Anode (+, red): platinum.** Copper there dissolves into Cu2+/Tris complexes that run across the whole gel (seen on
-  the first runs, with copper wired to red). Aluminium and stainless steel corrode there too.
-- **Cathode (−, black): platinum, stainless steel, or copper.** Copper is protected only while current flows; in TAE
-  it slowly dissolves with the power off, so put it in just before the run and take it out after.
+end. Both holders carry platinum wire, which doesn't corrode at either electrode.
 
 ## Assembly and casting
-1. Stack the spacer frame(s) on the back plate (two alignment pins in opposite corners) and clip them with binder
-   clips. Later, glue the stack with acrylic cement once the fit is proven.
+1. Stack the spacer frames on the back plate, line up the edges and glue the stack with acrylic cement, all the way
+   round: a gap lets buffer out.
 2. Drop the side walls into the window along its long edges, ends in the corner notches.
 3. Slide the two end plates over the walls to the ends of the gel, 15 mm in from the window ends, bodies down on
    the back plate.
@@ -136,8 +112,9 @@ while current flows.
 5. Pour the agarose between the end plates. The end plates don't seal (0.15 mm clearance each side, and tapered
    edges): the hope is that molten agarose's viscosity and fast gelling keep leaks small, and anything that does get
    past is trimmed off by hand.
-6. When it has set, pull the comb and the end plates straight up. Put the electrode plates in the reservoirs with
-   the taped side toward the gel and fill the reservoirs with buffer.
+6. When it has set, pull the comb and the end plates straight up. Drop an electrode holder over the walls at the
+   outer end of each reservoir, black (−) at the well end and red (+) at the far end, and fill the reservoirs with
+   buffer.
 
 The fill height (gel thickness) is found by trial; nothing is engraved.
 
@@ -146,18 +123,20 @@ The fill height (gel thickness) is found by trial; nothing is engraved.
 |------|-----------|
 | Walls in the window and notches | 0.1 mm per side (`--wall-fit`) |
 | Straddling parts on the walls | 0.15 mm per side (`--slide`): bodies 88.70 mm between the walls, slots 2.93 mm |
-| Ears | hang 4 mm beside the walls (6.1 mm of wall above a 3-spacer stack, 8.7 mm above 2) |
+| Ears | hang 4 mm beside the walls (6.1 mm of wall above the 3-spacer stack) |
 
 ## Regenerating
 ```bash
 python cad/tray.py                                     # 2.63 mm clear cast, kerf 0.23
-python cad/tray.py --spacers 3 --name egel-tray-3spacer
 python cad/tray.py --gel-len 60 --buffer 18 --wells 8 6 4
 python cad/tray.py --thickness 2.9 --kerf 0.2          # other stock: measure both
 ```
 Kerf 0.23 mm and the cut setting (20% speed, 75% power, 1 pass) come from the clear cast acrylic tests in
-[laser-test-card](../laser-test-card) (2026-11-18). Needs `shapely` and `matplotlib`; uses `lib/lasercut.py`.
+[laser-test-card](../laser-test-card) (2026-11-18). Needs `shapely` and `matplotlib`; uses `lib/lasercut.py`. `cad/comb3d.py` and `cad/electrode3d.py` take the same
+tray options, so pass them the same ones if you change the tray.
 
 ## Print / cut log
 | Date | Part | Settings | Result |
 |------|------|----------|--------|
+| 2026-11-30 | Main sheet: base, 3 frames, 2 walls, 6 end plates | 2.63 mm clear cast, 20% / 75%, 1 pass, kerf 0.23 | Loaded for cutting |
+| 2026-12-02 | Full set (base, 3 frames, 2 walls, 6 end plates) re-nested for a partly cut 16 x 12 in sheet with a 9 x 4.8 in piece gone from the bottom-right corner: `svg/egel-tray-L-sheet-16in.svg` (plates partly turned 90 deg; all parts >= 3.3 mm clear of the cut-out) | 2.63 mm clear cast, 20% / 75%, 1 pass, kerf 0.23 | Loaded for cutting |

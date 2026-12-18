@@ -8,7 +8,7 @@ slice prints from the command line or through Claude Code.
 | Project | What it is | Made by |
 |---|---|---|
 | [blue-transilluminator](projects/blue-transilluminator) | Blue-light transilluminator and blackout hood for imaging gels with a phone | laser-cut, 3D print |
-| [egel-tray](projects/egel-tray) | Open-top agarose gel tray, cast flat, tape electrodes | laser-cut, 3D print |
+| [egel-tray](projects/egel-tray) | Open-top agarose gel tray, cast flat, printed platinum electrodes and combs | laser-cut, 3D print |
 | [egel-cassette](projects/egel-cassette) | E-Gel-style agarose cassette, cast upright | laser-cut |
 | [conical-rack-15ml](projects/conical-rack-15ml) | 15 mL conical tube rack (4 x 8) | laser-cut |
 | [conical-rack-50ml](projects/conical-rack-50ml) | 50 mL conical tube rack (2 x 5) | laser-cut |

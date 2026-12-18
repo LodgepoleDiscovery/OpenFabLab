@@ -3,7 +3,7 @@
 # requires-python = ">=3.10"
 # dependencies = ["shapely>=2", "trimesh", "numpy"]
 # ///
-"""3D-printed combs for the egel-tray, in place of the laser-cut ones.
+"""3D-printed combs for the egel-tray.
 
 Same outline as tray.py's combs (the bar that rests on both side walls, an ear outside each wall, teeth stopping
 --floor above the back plate), but in two thicknesses:
