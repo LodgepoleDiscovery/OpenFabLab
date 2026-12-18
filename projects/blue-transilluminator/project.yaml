@@ -22,6 +22,9 @@ print:
       qty: 2
       3mf: gcode/blue-transilluminator-driver-strap.3mf      # open in Bambu Studio, then print
       notes: Hold-down bridge over the 30 x 20 mm driver, 2 x M3 into the base. Prints arch up, flanges on the bed.
+    - file: stl/blue-transilluminator-amber-holder.stl
+      qty: 1
+      notes: Slim hood v2 amber filter holder (cad/amber-holder.scad), 89.4 x 4.1 mm, black. Glued on top of the hood top round the window; the amber disc sits flush in its pocket. Flat, no supports. Not sliced yet.
     # printed light box (cad/lightbox_print.py), alternative to the laser-cut box; same printer/process/filament
     - file: stl/blue-transilluminator-printed-chamber.stl
       qty: 1
@@ -70,6 +73,28 @@ laser:
       qty: 1
       notes: Amber disc (74.7 mm), glued under the hood top's round window.
 
+    # slim light box (cad/lightbox_slim.py): square LED field, 7.5 in blue diffuser flush in the lid, external driver
+    - file: svg/blue-transilluminator-slim-sheet-1.svg
+      qty: 1
+      notes: Black, 305 x 293 mm. Slim box base (strip, connector and PCB guides), front wall (pot), back wall (12 V lead), divider, left/right ledges.
+    - file: svg/blue-transilluminator-slim-sheet-2.svg
+      qty: 1
+      notes: Black, 261 x 289 mm. Lid (diffuser hole), left/right walls, front ledge; the hood top is nested in the diffuser hole (same layer, so it cuts first).
+    - file: svg/blue-transilluminator-slim-sheet-3.svg
+      qty: 1
+      notes: Black. Hood front and back walls, back ledge.
+    - file: svg/blue-transilluminator-slim-sheet-4.svg
+      qty: 1
+      notes: Black. Hood left and right walls.
+    - file: svg/blue-transilluminator-slim-blue.svg
+      qty: 1
+      notes: Blue acrylic diffuser, 190.5 mm (7.5 in) square, 10 mm corners, cut from the 8 x 8 in sheet.
+    - file: svg/blue-transilluminator-slim-hood-walls.svg
+      qty: 1
+      notes: Slim hood v2, black 2.72 mm. The four hood walls only (5.5 in hood, plug cut-outs 22 x 30 mm at 57 mm off centre in the front and back walls); reuse the existing hood top. Same walls as sheets 3 and 4.
+    - file: svg/blue-transilluminator-slim-amber.svg
+      qty: 1
+      notes: Amber disc for the hood's camera window.
 # Purchased parts / hardware
 bom:
   - item: Blue 12 V LED strip, IP-rated, 9.5 mm wide, 2.5 mm thick, 60 LED/m (3 per 50 mm cut), cut every 50 mm (have; eBay 327037100955) -- 1.6 m in 8 rows of 200 mm, 96 LEDs, ~8-23 W depending on LED type (fits the 30 W driver)
@@ -81,7 +106,7 @@ bom:
   - item: HiLetgo DC12-24 V 8 A PWM dimmer (have; out of its box -- 16 mm pot in the front wall, 21.4 mm wide PCB on the base)
     qty: 1
     source: https://www.amazon.com/dp/B073R7H52B
-  - item: Xadnitu 300 x 198 x 1 mm frosted diffuser sheet (have; one sheet cut to 208 x 198: the 198 mm side falls a little short of the 208 mm outline, which is fine as long as it covers the stage window)
+  - item: Xadnitu 300 x 198 x 1 mm frosted diffuser sheet (have; one sheet cut to 208 x 198 -- the 198 mm side falls a little short of the 208 mm outline, which is fine as long as it covers the stage window)
     qty: 1
     source: https://www.amazon.com/dp/B0GWQX9T4J
   - item: M3 x 16 screws + M3 square or hex nuts (top plate, captive nuts in the walls)
@@ -94,6 +119,21 @@ bom:
     qty: 1
     source: ""
   - item: Zip tie (mains cord anchor), rubber feet x4, hook-up wire, Wago/solder for strip rows
+    qty: 1
+    source: ""
+  - item: Blue acrylic diffuser sheet, 8 x 8 in, 2.78 mm (have; slim box, cut to 7.5 in square)
+    qty: 1
+    source: ""
+  - item: Clip-on 2-pin connectors for 10 mm strip, 11.5 x 6.6 mm (have; slim box, one per row)
+    qty: 12
+    source: ""
+  - item: M3 x 12 screws + M3 hex or square nuts (slim box lid, captive nuts in the front/back walls)
+    qty: 4
+    source: ""
+  - item: M3 x 12 screw + 3 M3 nuts (slim box dimmer PCB; two nuts stacked as a spacer)
+    qty: 1
+    source: ""
+  - item: Zip tie (12 V lead anchor), aluminium tape, rubber feet x4 (slim box)
     qty: 1
     source: ""
   - item: Acrylic solvent cement (box and hood joints)

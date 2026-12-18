@@ -128,6 +128,113 @@ def tslot(u, top, f):
                         box(u - 2.9 - f / 2, top - 8.6, u + 2.9 + f / 2, top - 6)])
 
 
+def hood(a, wx, wy, ccx, ccy, hz0, centre_window=False, phone_etch=True):
+    """Blackout hood over a wx x wy stage window centred at (ccx, ccy), standing at height hz0.
+
+    centre_window puts the round camera window (and the phone stops with it) on the hood centre instead of the main
+    camera; phone_etch=False leaves out the engraved phone outline and labels.
+
+    Returns (parts, place, info, outline): outline is the hood's footprint, engraved on the box top as a guide.
+    """
+    t, f, e, tw = a.black_t, a.fit, a.edge, a.tab_w
+    ts = getattr(a, "slot_t", None) or t              # slot width across the sheet thickness
+    parts, place = [], {}
+    hi_x, hi_y = wx + 6, wy + 6                          # hood inside
+    HX, HY = hi_x + 2 * t + 2 * e, hi_y + 2 * t + 2 * e  # hood top plate
+    hood_outline = box(ccx - HX / 2, ccy - hi_y / 2 - t, ccx + HX / 2, ccy + hi_y / 2 + t)
+    H = a.hood_h
+    h_tabs_v = [H * 0.25, H * 0.75]
+    # plug cut-outs: open-bottom notches in the front and back walls, centred plug_u along the wall (x), so the hood
+    # drops over leads that stand out of the gel rig's ends (getattr: the original box has no such option)
+    plug_u = getattr(a, "plug_u", None) or []
+    pw, ph = getattr(a, "plug_notch", (0.0, 0.0))
+    plug_cuts = [box(u - pw / 2, -1, u + pw / 2, ph) for u in plug_u]
+
+    h_top_u_x = [-hi_x / 4, hi_x / 4]
+    h_top_u_y = [-hi_y / 4, hi_y / 4]
+    hs_x = [(-hi_x / 2 - t, "left"), (hi_x / 2, "right")]  # hood side walls (-x faces), relative to centre
+
+    for u in plug_u:
+        assert abs(u) + pw / 2 < hi_x / 2 - 2, f"plug cut-out at {u} runs into the hood's corner joint"
+        assert ph < h_tabs_v[0] - tw / 2 - 2 or abs(u) + pw / 2 < hi_x / 2 - 2, "plug cut-out reaches a tab slot"
+    for nm, yy in (("hood front", -hi_y / 2 - t), ("hood back", hi_y / 2)):
+        body = box(-HX / 2, 0, HX / 2, H)
+        if plug_cuts:
+            body = body.difference(unary_union(plug_cuts))
+        tabs = [box(u - tw / 2, H, u + tw / 2, H + t) for u in h_top_u_x]
+        cuts = [slot(x + t / 2, v, ts, tw, f) for x, _ in hs_x for v in h_tabs_v]
+        w = Shape2D(nm, unary_union([body, *tabs]), cutouts=cuts)
+        parts.append(w)
+        place[nm] = ("xz", ccx, ccy + yy + t, hz0)
+    for x, nm in hs_x:
+        body = box(-hi_y / 2, 0, hi_y / 2, H)
+        if not plug_cuts:
+            body = body.difference(box(-12, -1, 12, 10))   # lead notch at the bottom (no plug cut-outs)
+        tabs = [box(-hi_y / 2 - t, v - tw / 2, -hi_y / 2, v + tw / 2) for v in h_tabs_v] + \
+               [box(hi_y / 2, v - tw / 2, hi_y / 2 + t, v + tw / 2) for v in h_tabs_v] + \
+               [box(u - tw / 2, H, u + tw / 2, H + t) for u in h_top_u_y]
+        w = Shape2D(f"hood {nm}", unary_union([body, *tabs]))
+        parts.append(w)
+        place[w.name] = ("yz", ccx + x, ccy, hz0)
+
+    # hood top: tab slots, round camera window (main camera over the stage centre), phone stop outline
+    def down(side, top):        # phone back-view coords -> hood-top coords (phone screen up, cameras mirrored)
+        ms, mt = IPHONE["main (cam 2)"][:2]
+        return (ms - side, mt - top)            # x: toward the phone's camera side edge is +x; y: toward its top
+
+    rest = t + a.case_back                       # lens glass is this much further from the aperture's far side
+    holes, report = [], []
+    for nm, (sd, tp, base_d, ang, depth) in IPHONE.items():
+        x, y = down(sd, tp)
+        r = base_d / 2 + (depth + a.case_back + t) * math.tan(math.radians(ang / 2)) + 1.0
+        holes.append(Point(x, y).buffer(r, quad_segs=16))
+        report.append((nm, x, y, r))
+    # one round window: the smallest circle around the chosen features' keep-out circles
+    need = unary_union([h for h, (nm, *_) in zip(holes, report) if nm in {WINDOW_FOR[k] for k in a.window_for}])
+    win_r = shapely.minimum_bounding_radius(need)
+    win_c = shapely.minimum_bounding_circle(need).centroid
+    sx, sy = (-win_c.x, -win_c.y) if centre_window else (0.0, 0.0)   # move the phone so the window is centred
+    if centre_window:
+        report = [(nm, x + sx, y + sy, r) for nm, x, y, r in report]
+        win_c = Point(0, 0)
+    aperture = win_c.buffer(win_r, quad_segs=32)
+    fx, fy = down(*FLASH[:2])
+    fx, fy = fx + sx, fy + sy
+    flash_open = aperture.intersects(Point(fx, fy).buffer(FLASH[2] / 2))
+    amber_patch = win_c.buffer(win_r + 6, quad_segs=32)      # amber disc glued under the window
+    assert amber_patch.bounds[0] > -hi_x / 2 and amber_patch.bounds[2] < hi_x / 2, "amber patch wider than the hood"
+    ms, mt = IPHONE["main (cam 2)"][:2]
+    edge_x, edge_y = ms + a.case_side + sx, mt + a.case_side + sy   # phone (case) camera-side edge and top edge
+    # two stop strips, kept away from the camera corner: the ultra wide's keep-out cone spreads past the phone's own
+    # corner, so anything standing up there would show at the edge of 0.5x shots
+    stop = unary_union([box(edge_x + 0.3, edge_y - 120, edge_x + 6.3, edge_y - 38),
+                        box(edge_x - PHONE_W + 8, edge_y + 0.3, edge_x - 36, edge_y + 6.3)])
+    phone = box(edge_x - PHONE_W - 2 * a.case_side, edge_y - PHONE_L - 2 * a.case_side, edge_x, edge_y)
+    covered = phone.buffer(-1).contains(aperture)            # the phone hides the whole window (no light leak)
+    top_cuts = [slot(u, y + t / 2, tw, ts, f) for u in h_top_u_x for y in (-hi_y / 2 - t, hi_y / 2)] + \
+               [slot(x + t / 2, u, ts, tw, f) for x, _ in hs_x for u in h_top_u_y]
+    hood_top = Shape2D("hood top", box(-HX / 2, -HY / 2, HX / 2, HY / 2), cutouts=top_cuts + list(getattr(
+        aperture, "geoms", [aperture])),
+        etches=[*stop.geoms, phone.intersection(box(-HX / 2, -HY / 2, HX / 2, HY / 2))] if phone_etch else [],
+        labels=[(edge_x + (HX / 2 - edge_x) / 2 + 3, -30, "iPhone 17 Pro", 4),
+                (edge_x + (HX / 2 - edge_x) / 2 + 3, -37, "cameras down", 4)] if phone_etch else [])
+    assert not stop.intersects(aperture), "phone stop runs over the window (leave ultra-wide out of --window-for)"
+    parts.append(hood_top)
+    place["hood top"] = ("xy", ccx, ccy, hz0 + H)
+    for k, g in enumerate(stop.geoms):
+        sp = Shape2D(f"phone stop {k + 1}", g)
+        parts.append(sp)
+        place[sp.name] = ("xy", ccx, ccy, hz0 + H + t)
+    amber = Shape2D("amber window", amber_patch, thickness=a.amber_t)
+    parts.append(amber)
+    place["amber window"] = ("xy", ccx, ccy, hz0 + H - a.amber_t)
+
+    info = dict(report=report, win=(win_c.x, win_c.y, win_r), flash_open=flash_open, covered=covered,
+                amber_d=2 * (win_r + 6), win_d=2 * win_r,
+                amber=amber_patch.bounds, hood=(HX, HY, H + t), cam_h=H + t + a.case_back)
+    return parts, place, info, hood_outline
+
+
 def design(a):
     t, tc, f, e, tw = a.black_t, a.clear_t, a.fit, a.edge, a.tab_w
     wx, wy = a.window
@@ -234,89 +341,20 @@ def design(a):
     vents = [box(bx0 + 8, yf + t + 25 + 10 * k, bx1 - 8, yf + t + 28 + 10 * k) for k in range(int((cy - 50) / 10))]
     vents = [v for v in vents if not any(Point(x, y).buffer(5).intersects(v) for x, y in screws)]
 
-    # ---- hood ---------------------------------------------------------------------------------------------------
-    hi_x, hi_y = wx + 6, wy + 6                          # hood inside
-    HX, HY = hi_x + 2 * t + 2 * e, hi_y + 2 * t + 2 * e  # hood top plate
-    hood_outline = box(ccx - HX / 2, ccy - hi_y / 2 - t, ccx + HX / 2, ccy + hi_y / 2 + t)
+    hz0 = z1 + tc + t                                    # hood sits on the mask
+    h_parts, h_place, h_info, hood_outline = hood(a, wx, wy, ccx, ccy, hz0)
     mask = Shape2D("mask", box(0, 0, X, Y).difference(window), circles=screw_holes, cutouts=vents,
                    etches=[hood_outline],
                    labels=[(ccx, yf + t / 2 + 1, "STAGE", 4)])
     parts.append(mask)
     place["mask"] = ("xy", 0, 0, z1 + tc)
 
-    hz0 = z1 + tc + t                                    # hood sits on the mask
-    H = a.hood_h
-    h_tabs_v = [H * 0.25, H * 0.75]
-    h_top_u_x = [-hi_x / 4, hi_x / 4]
-    h_top_u_y = [-hi_y / 4, hi_y / 4]
-    hs_x = [(-hi_x / 2 - t, "left"), (hi_x / 2, "right")]  # hood side walls (-x faces), relative to centre
-
-    for nm, yy in (("hood front", -hi_y / 2 - t), ("hood back", hi_y / 2)):
-        body = box(-HX / 2, 0, HX / 2, H)
-        tabs = [box(u - tw / 2, H, u + tw / 2, H + t) for u in h_top_u_x]
-        cuts = [slot(x + t / 2, v, t, tw, f) for x, _ in hs_x for v in h_tabs_v]
-        w = Shape2D(nm, unary_union([body, *tabs]), cutouts=cuts)
-        parts.append(w)
-        place[nm] = ("xz", ccx, ccy + yy + t, hz0)
-    for x, nm in hs_x:
-        body = box(-hi_y / 2, 0, hi_y / 2, H).difference(box(-12, -1, 12, 10))   # lead notch at the bottom
-        tabs = [box(-hi_y / 2 - t, v - tw / 2, -hi_y / 2, v + tw / 2) for v in h_tabs_v] + \
-               [box(hi_y / 2, v - tw / 2, hi_y / 2 + t, v + tw / 2) for v in h_tabs_v] + \
-               [box(u - tw / 2, H, u + tw / 2, H + t) for u in h_top_u_y]
-        w = Shape2D(f"hood {nm}", unary_union([body, *tabs]))
-        parts.append(w)
-        place[w.name] = ("yz", ccx + x, ccy, hz0)
-
-    # hood top: tab slots, round camera window (main camera over the stage centre), phone stop outline
-    def down(side, top):        # phone back-view coords -> hood-top coords (phone screen up, cameras mirrored)
-        ms, mt = IPHONE["main (cam 2)"][:2]
-        return (ms - side, mt - top)            # x: toward the phone's camera side edge is +x; y: toward its top
-
-    rest = t + a.case_back                       # lens glass is this much further from the aperture's far side
-    holes, report = [], []
-    for nm, (sd, tp, base_d, ang, depth) in IPHONE.items():
-        x, y = down(sd, tp)
-        r = base_d / 2 + (depth + a.case_back + t) * math.tan(math.radians(ang / 2)) + 1.0
-        holes.append(Point(x, y).buffer(r, quad_segs=16))
-        report.append((nm, x, y, r))
-    # one round window: the smallest circle around the chosen features' keep-out circles
-    need = unary_union([h for h, (nm, *_) in zip(holes, report) if nm in {WINDOW_FOR[k] for k in a.window_for}])
-    win_r = shapely.minimum_bounding_radius(need)
-    win_c = shapely.minimum_bounding_circle(need).centroid
-    aperture = win_c.buffer(win_r, quad_segs=32)
-    fx, fy = down(*FLASH[:2])
-    flash_open = aperture.intersects(Point(fx, fy).buffer(FLASH[2] / 2))
-    amber_patch = win_c.buffer(win_r + 6, quad_segs=32)      # amber disc glued under the window
-    assert amber_patch.bounds[0] > -hi_x / 2 and amber_patch.bounds[2] < hi_x / 2, "amber patch wider than the hood"
-    ms, mt = IPHONE["main (cam 2)"][:2]
-    edge_x, edge_y = ms + a.case_side, mt + a.case_side      # phone (case) camera-side edge and top edge
-    # two stop strips, kept away from the camera corner: the ultra wide's keep-out cone spreads past the phone's own
-    # corner, so anything standing up there would show at the edge of 0.5x shots
-    stop = unary_union([box(edge_x + 0.3, edge_y - 120, edge_x + 6.3, edge_y - 38),
-                        box(edge_x - PHONE_W + 8, edge_y + 0.3, edge_x - 36, edge_y + 6.3)])
-    phone = box(edge_x - PHONE_W - 2 * a.case_side, edge_y - PHONE_L - 2 * a.case_side, edge_x, edge_y)
-    covered = phone.buffer(-1).contains(aperture)            # the phone hides the whole window (no light leak)
-    top_cuts = [slot(u, y + t / 2, tw, t, f) for u in h_top_u_x for y in (-hi_y / 2 - t, hi_y / 2)] + \
-               [slot(x + t / 2, u, t, tw, f) for x, _ in hs_x for u in h_top_u_y]
-    hood_top = Shape2D("hood top", box(-HX / 2, -HY / 2, HX / 2, HY / 2), cutouts=top_cuts + list(getattr(
-        aperture, "geoms", [aperture])), etches=[*stop.geoms, phone.intersection(box(-HX / 2, -HY / 2, HX / 2, HY / 2))],
-        labels=[(edge_x + (HX / 2 - edge_x) / 2 + 3, -30, "iPhone 17 Pro", 4),
-                (edge_x + (HX / 2 - edge_x) / 2 + 3, -37, "cameras down", 4)])
-    assert not stop.intersects(aperture), "phone stop runs over the window (leave ultra-wide out of --window-for)"
-    parts.append(hood_top)
-    place["hood top"] = ("xy", ccx, ccy, hz0 + H)
-    for k, g in enumerate(stop.geoms):
-        sp = Shape2D(f"phone stop {k + 1}", g)
-        parts.append(sp)
-        place[sp.name] = ("xy", ccx, ccy, hz0 + H + t)
-    amber = Shape2D("amber window", amber_patch, thickness=a.amber_t)
-    parts.append(amber)
-    place["amber window"] = ("xy", ccx, ccy, hz0 + H - a.amber_t)
+    parts += h_parts
+    place.update(h_place)
 
     info = dict(X=X, Y=Y, Z=z1 + tc + t, cx=cx, cy=cy, rows=n_rows, row_l=row_l, strip_m=n_rows * row_l / 1000, bay=bay,
-                driver_ok=driver_ok, pcb_zone=pcb_zone, dy0=dy0, report=report, win=(win_c.x, win_c.y, win_r), flash_open=flash_open, covered=covered,
-                amber=amber_patch.bounds, hood=(HX, HY, H + t), stage_z=z1 + tc + t, cam_h=H + t + a.case_back,
-                strap=(dw, dh, strap_off, strap_y))
+                driver_ok=driver_ok, pcb_zone=pcb_zone, dy0=dy0, stage_z=z1 + tc + t,
+                strap=(dw, dh, strap_off, strap_y), **h_info)
     return parts, place, info
 
 
