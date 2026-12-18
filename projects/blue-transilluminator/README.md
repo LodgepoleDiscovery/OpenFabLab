@@ -1,47 +1,26 @@
 # Blue-light Transilluminator + Blackout Hood
 
-A blue-light box for running and imaging the [egel-cassette](../egel-cassette), plus a blackout hood with an amber
-window for photographing the gel with an iPhone 17 Pro.
+A blue-light box for running and imaging the [egel-cassette](../egel-cassette) and [egel-tray](../egel-tray), plus a
+blackout hood with an amber window for photographing the gel with an iPhone 17 Pro.
 
-![assembly](images/assembly.png)
-![cut layout](images/cut-layout.png)
+**Current design: the slim light box (24 mm tall) with hood v2** (5.5 in tall, cut-outs for the egel-tray's banana
+plugs, amber filter holder). The original 48 mm box, its printed alternative and the 203 mm hood (v1) are kept further
+down for reference.
 
-## Light box (299 x 223 x 48 mm)
-- **Light chamber (210 x 210 x 40 mm):** 8 rows of blue LED strip, 25 mm apart, each 200 mm long (4 of the strip's
-  50 mm cut segments), 1.6 m in all; engraved guides show where to stick them. The rows run 25 mm past the stage
-  window at each end so the edges stay as bright as the middle. A frosted diffuser sheet is taped under the clear top
-  40 mm above the LEDs (the 2.5 mm strip barely changes that). On top, a black mask frames the 150 x 150 mm stage
-  window. The cassette sits in the window, recessed 3 mm, which locates it.
-- **Electronics bay (73 mm wide):**
-  - The dimmer comes out of its mostly empty box. Its 16 mm potentiometer mounts in the front wall by the divider
-    with its own nut (7.2 mm hole for the M7 bushing), and the knob goes back on outside, above the engraved "DIM".
-  - The small dimmer PCB (21.4 mm wide) is on flying leads to the pot, so it lies flat on the base just behind it:
-    pot leads toward the front, green terminal block toward the back. One M3 x 12 screw goes up through the base and the
-    board's hole (the hole sits 10 mm from one long edge: put that edge toward the divider, as engraved), with two M3 nuts stacked under the board as a spacer to clear the solder joints.
-  - The slim 12 V driver (160 x 30 x 20 mm with its end tabs) lies lengthwise beside the pot and PCB along the outer
-    wall,
-    under two 3D-printed straps (`stl/...-driver-strap.stl`, M3 into the base). Its cords are stiff, so 15 mm is
-    left clear in front of it (12 V out, turning toward the dimmer) and 25 mm behind it (mains).
-  - Wiring: driver 12 V out -> dimmer IN; dimmer OUT -> through the notch at the back of the divider to the strip
-    rows. The dimmer knob clicks off, so it is the power switch (the driver stays live while plugged in, drawing
-    almost nothing). `--switch 19.2 12.9` adds a rocker cutout in the back wall if you ever want one.
-  - **Mains cord:** the driver's moulded plug won't pass through a cable gland. Instead, the cord runs straight back
-    from the driver and drops into a notch in the back wall's top edge, and the top plate closes over it. A zip tie
-    through the two slots in the base anchors it inside so it can't be pulled. Nothing is wired at mains voltage: the
-    driver is a sealed IP67 brick with its own cord.
-  - Vents run through the bay's outer wall and the mask above it.
-- **Build:** walls, divider and base are glued tab-and-slot. The clear top and mask come off for service: six M3
-  screws go into captive nuts in T-slots in the front and back walls.
-- **Light:** the base is black, so line it under the strips with white paper or aluminium tape to throw more light
-  up.
+![slim light box with hood v2](images/slim-assembly.png)
+![slim light box](images/slim-box.png)
+![slim cut sheets](images/slim-cut-layout.png)
 
-## Slim light box (259 x 218 x 24 mm)
-`cad/lightbox_slim.py` is a low-profile version, like the miniPCR blueBox: half the height of the box below. It has
+3D model: `cad/blue-transilluminator-slim.step`, `stl/blue-transilluminator-slim-assembly.stl`,
+`images/blue-transilluminator-slim.glb` (made by `cad/lightbox_slim.py`; needs build123d).
+
+## Slim light box (259 x 218 x 24 mm), current
+`cad/lightbox_slim.py` is a low-profile version, like the miniPCR blueBox: half the height of the original box (v1, below). It has
 a square LED field under a square blue acrylic diffuser, set flush into the lid, with the dimmer in a narrow bay to
 one side.
 
 - **Why it can be thin:** for the LEDs' light cones to blend evenly, the gap from LEDs to diffuser has to be about
-  the LED spacing. The box below has 25 mm rows and a 40 mm chamber. Here the rows are 16.7 mm apart, the same as the
+  the LED spacing. The original box (v1, below) has 25 mm rows and a 40 mm chamber. Here the rows are 16.7 mm apart, the same as the
   LEDs along the strip (3 per 50 mm), so the LEDs make a square grid and a 16.5 mm gap is enough.
 - **LEDs:** 12 rows of 200 mm (4 segments) make a 200 x 200 mm square field: 2.4 m and 144 LEDs of the 10 x 2 mm
   strip. Each row's clip-on connector (11.56 x 11.5 x 6.6 mm) sits at its left end, in an engraved box that straddles
@@ -63,7 +42,7 @@ one side.
   strips.
 - **Hood (2026-12-02):** 169 x 169 x **139.7 mm (5.5 in) overall**, standing on the diffuser, with **plug cut-outs**
   for the egel-tray's banana plugs and a printed **amber filter holder** on top. See *Slim hood v2* below. (It was the
-  same 203 mm hood as below, with the lead notches at the bottom centre of the side walls.) Its round amber camera
+  same 203 mm hood as v1 (below), with the lead notches at the bottom centre of the side walls.) Its round amber camera
   window is centred in the hood top, so it is centred over the diffuser. There's no engraved phone outline and no
   stop strips: lay the phone over the window by eye, cameras down, with the main camera and LiDAR inside the
   window.
@@ -172,7 +151,41 @@ come off without threads in the acrylic.
    - To use it, stand the hood on the diffuser over the gel. Lay the phone screen-up, cameras over the window, with
      the flash off.
 
-## Printed light box (alternative to the laser-cut one)
+## Original light box (v1, 299 x 223 x 48 mm)
+Superseded by the slim box above; kept for reference. `cad/lightbox.py` makes it.
+
+![v1 assembly](images/assembly.png)
+![v1 cut layout](images/cut-layout.png)
+
+- **Light chamber (210 x 210 x 40 mm):** 8 rows of blue LED strip, 25 mm apart, each 200 mm long (4 of the strip's
+  50 mm cut segments), 1.6 m in all; engraved guides show where to stick them. The rows run 25 mm past the stage
+  window at each end so the edges stay as bright as the middle. A frosted diffuser sheet is taped under the clear top
+  40 mm above the LEDs (the 2.5 mm strip barely changes that). On top, a black mask frames the 150 x 150 mm stage
+  window. The cassette sits in the window, recessed 3 mm, which locates it.
+- **Electronics bay (73 mm wide):**
+  - The dimmer comes out of its mostly empty box. Its 16 mm potentiometer mounts in the front wall by the divider
+    with its own nut (7.2 mm hole for the M7 bushing), and the knob goes back on outside, above the engraved "DIM".
+  - The small dimmer PCB (21.4 mm wide) is on flying leads to the pot, so it lies flat on the base just behind it:
+    pot leads toward the front, green terminal block toward the back. One M3 x 12 screw goes up through the base and the
+    board's hole (the hole sits 10 mm from one long edge: put that edge toward the divider, as engraved), with two M3 nuts stacked under the board as a spacer to clear the solder joints.
+  - The slim 12 V driver (160 x 30 x 20 mm with its end tabs) lies lengthwise beside the pot and PCB along the outer
+    wall,
+    under two 3D-printed straps (`stl/...-driver-strap.stl`, M3 into the base). Its cords are stiff, so 15 mm is
+    left clear in front of it (12 V out, turning toward the dimmer) and 25 mm behind it (mains).
+  - Wiring: driver 12 V out -> dimmer IN; dimmer OUT -> through the notch at the back of the divider to the strip
+    rows. The dimmer knob clicks off, so it is the power switch (the driver stays live while plugged in, drawing
+    almost nothing). `--switch 19.2 12.9` adds a rocker cutout in the back wall if you ever want one.
+  - **Mains cord:** the driver's moulded plug won't pass through a cable gland. Instead, the cord runs straight back
+    from the driver and drops into a notch in the back wall's top edge, and the top plate closes over it. A zip tie
+    through the two slots in the base anchors it inside so it can't be pulled. Nothing is wired at mains voltage: the
+    driver is a sealed IP67 brick with its own cord.
+  - Vents run through the bay's outer wall and the mask above it.
+- **Build:** walls, divider and base are glued tab-and-slot. The clear top and mask come off for service: six M3
+  screws go into captive nuts in T-slots in the front and back walls.
+- **Light:** the base is black, so line it under the strips with white paper or aluminium tape to throw more light
+  up.
+
+## Printed light box (v1 alternative to the laser-cut one)
 `cad/lightbox_print.py` makes the same light box as printed parts for the Bambu Lab P2S's 256 mm bed. Same
 chamber, strip layout, dimmer and driver; the laser-cut blackout hood sits on its mask the same way.
 
@@ -208,7 +221,7 @@ Bambu Studio (it carries the model and settings), slice, and send it to the P2S.
   (`--pilot 4.0` for typical 4 mm inserts).
 - Measure the clear plate and pass `--clear-t`, so the mask clamps it without rattling.
 
-## Blackout hood (169 x 169 x 203 mm)
+## Blackout hood v1 (169 x 169 x 203 mm)
 An open-bottom black box that sits on the mask around the stage, over the running gel. Notches in the side walls'
 bottom edges let the cassette's leads out.
 
