@@ -3,8 +3,8 @@
 # requires-python = ">=3.10"
 # dependencies = ["shapely>=2", "matplotlib"]
 # ///
-"""Open-top agarose gel tray: cast flat, run flat. Replaces the upright egel-cassette, whose front plate had to seal
-around the wells (laser-cut walls are tapered, so it never did).
+"""Open-top agarose gel tray: cast flat, run flat. Nothing has to seal around the wells (laser-cut edges are
+tapered, so they wouldn't).
 
 The gel is poured from the top onto the back plate, between two side walls, and the wells are formed from above by a
 comb that hangs off the walls. While it sets, two removable end plates dam the ends of the gel. Once it has set,
@@ -92,7 +92,7 @@ def rounded(x0, y0, x1, y1, r):
 
 def design(a):
     t = a.thickness
-    # wells across the lanes, about the gel centre line (same rule as egel-cassette)
+    # wells across the lanes, about the gel centre line
     gapw = a.pitch - a.well_w
     assert gapw >= 1.5, "wells run into each other; lower --well-w"
     span = (a.lanes - 1) / 2 * a.pitch + a.well_w / 2

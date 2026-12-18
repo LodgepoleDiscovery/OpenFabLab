@@ -1,10 +1,9 @@
 # Open-top Agarose Gel Tray (cast flat, platinum electrodes)
 
 A laser-cut acrylic tray for casting and running a small agarose gel flat, with printed platinum-wire electrode
-holders (4 mm banana sockets) standing in buffer reservoirs at each end, and printed combs. It replaces the upright
-[egel-cassette](../egel-cassette), whose front plate had to seal around the comb's wells. Laser-cut edges are
-tapered, so that never sealed. Here the gel is poured from the top and the wells are formed from above, so no
-acrylic has to seal around a well.
+holders (4 mm banana sockets) standing in buffer reservoirs at each end, and printed combs. The gel is poured from
+the top and the wells are formed from above, so no acrylic has to seal around a well (laser-cut edges are tapered,
+so they wouldn't).
 
 ![top and end views](images/egel-tray.png)
 

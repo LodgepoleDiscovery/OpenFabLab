@@ -78,7 +78,8 @@ Leave the film on, as you would for a real cut.
 The SVGs from the generators are already kerf-compensated, so leave any kerf offset setting in the laser
 software at 0 for them, or the kerf gets taken off twice.
 
-The card itself is a check too: its outside size should be 130 + kerf by 100 + kerf (with the outline's setting).
+The card itself is a check too: it is the piece inside the outline cut, so it should measure 130 − kerf by 100 − kerf
+(retina card: 160 − kerf by 40 − kerf), with the outline's setting.
 
 ## Results
 Fill this in (or just send the numbers) and the generators get re-run with the measured `--kerf` and
@@ -119,6 +120,53 @@ one step from failing (40%), so 30% leaves margin. The ovality on #3 and #4 is m
 average about 19.93 mm instead of 20.00, so the import scale may be very slightly under 100%. Recheck it
 with a larger part.
 
+### RetinaEngrave round 2: clear acrylic (2026-11-18)
+Material: 2.63 mm clear cast acrylic (the egel-tray stock)  Laser: Hobby 20x12, 2.5 in lens, after a
+mirror alignment and optics clean. All circles at 75% power and 1 pass; outline (Red) at 15% / 80%.
+
+Why: the round 1 setting (30% / 75%, found on coloured 3 mm stock) cut clear acrylic only intermittently, with
+sections that didn't go through. 27% / 78% still failed. That change was too small.
+
+| # | Layer | Speed | Power | Cut through? | Edge |
+|---|-------|-------|-------|--------------|------|
+| 1 | Green | 30% | 75% | Yes, but only just | Striated and rough; the most trapezoidal wall |
+| 2 | Yellow | 25% | 75% | Yes | Better, still some striations |
+| 3 | Cyan | 20% | 75% | Yes | Smooth, glassy: **the chosen setting** |
+| 4 | Magenta | 15% | 75% | Yes | Smooth, glassy |
+| 5 | Blue | 10% | 75% | Yes | Smooth, glassy |
+
+- Slower = straighter, smoother, glassier walls. The beam has longer to ablate the taper.
+- It was repeated with the focus moved lower: focus set 1 mm above the bed (the 2 in focus cylinder on a 1 mm
+  sheet), aiming for an hourglass (X) beam profile through the sheet. There was no visible difference between
+  focus at the top surface and focus at or below mid-thickness. Speed is what changes the edge.
+- 80% on the outline didn't improve the edge or how fully it cut compared with 75%, so 75% stays.
+
+**Chosen setting for clear acrylic: 20% speed, 75% power, 1 pass.** 15% and 10% look as good but take longer and
+put more heat into the part.
+
+#### Kerf at 20% / 75% (same day, all five circles and the outline at 20 / 75)
+Caliper readings, mm. Kerf = (hole − disc) / 2 from the X/Y averages; "centre" = (hole + disc) / 2, which
+should be 20.00 at 100% import scale.
+
+| # | Hole X / Y | Disc X / Y | Kerf | Centre |
+|---|------------|------------|------|--------|
+| 1 | 20.12 / 20.12 | 19.53 / 19.79 | 0.23 | 19.89 |
+| 2 | 20.12 / 20.13 | 19.59 / 19.66 | 0.25 | 19.88 |
+| 3 | 20.02 / 20.15 | 19.66 / 19.57 | 0.235 | 19.85 |
+| 4 | 20.14 / 20.15 | 19.65 / 19.73 | 0.23 | 19.92 |
+| 5 | (20.38) / 20.07 | 19.55 / 19.75 | 0.21 | 19.91 |
+
+Hole 5 X (20.38) is an outlier (its Y is the smallest of the set, so it's not a real oval): it is left out, and
+#5 uses its Y reading only. With it included, #5 gives 0.29.
+
+**Kerf for clear cast acrylic at 20 / 75: 0.23 mm** (mean 0.231, range 0.21-0.25). It matches round 1's 0.23 at
+20% on coloured stock, so kerf follows speed, not colour.
+- The holes are round (X ≈ Y ≈ 20.13). The discs read up to 0.26 mm oval in no consistent direction, which
+  points to the taper and where the jaws sit, not the motion system.
+- The centres average 19.89 mm, not 20.00 (round 1: 19.93): the import scale looks about 0.5% under. On a
+  100 mm part that is ~0.5 mm short. Check it on the card: it should measure 160 − kerf by 40 − kerf
+  (159.77 x 39.77 mm at 100% scale; about 158.9 x 39.55 if it's 0.5% under).
+
 ## Regenerating
 ```bash
 python3 cad/card.py                     # 3 x 4 = 12 circles of 20 mm (no dependencies)
@@ -133,3 +181,5 @@ The SVG is **not** kerf-compensated on purpose: each circle is exactly 20 mm alo
 | Date | Part | Settings | Result |
 |------|------|----------|--------|
 | 2026-11-12 | Retina card, circles 1-5 | 20-40% speed @ 75% power; outline 25% / 80% | 1-4 cut through, 5 didn't. Kerf 0.20 mm at 30/75. First attempt jogged mid-cut (loose carriage wheels, air hose snag), fixed and recut |
+| 2026-11-18 | Retina card, circles 1-5, 2.63 mm clear | 30/25/20/15/10% speed @ 75% power; outline 15% / 80%; repeated with focus lowered | All cut through; 30% only just. 20% and slower glassy. Chose 20/75 for clear |
+| 2026-11-18 | Retina kerf card, 2.63 mm clear cast | All circles + outline 20% / 75% | Kerf 0.23 mm (0.21-0.25). Centres 19.89 mm: import scale ~0.5% under? |

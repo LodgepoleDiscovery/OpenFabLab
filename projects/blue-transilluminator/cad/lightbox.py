@@ -3,7 +3,7 @@
 # requires-python = ">=3.10"
 # dependencies = ["shapely>=2", "build123d"]
 # ///
-"""Parametric blue-light transilluminator for the egel-cassette, plus a blackout hood with an amber camera window.
+"""Parametric blue-light transilluminator for agarose gels, plus a blackout hood with an amber camera window.
 
 Light box (laser-cut black acrylic, glued tab-and-slot; the top is screwed on with M3 screws into captive nuts so it
 comes off for service):

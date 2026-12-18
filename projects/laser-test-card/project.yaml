@@ -35,4 +35,4 @@ bom:
 
 links: []
 related: [conical-rack-15ml, conical-rack-50ml, conical-rack-50ml-single, kimwipe-holder, blue-transilluminator,
-          egel-cassette, serological-pipette-rack]   # generators that take --kerf / --thickness
+          egel-tray, serological-pipette-rack]   # generators that take --kerf / --thickness

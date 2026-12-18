@@ -1,6 +1,6 @@
 # Blue-light Transilluminator + Blackout Hood
 
-A blue-light box for running and imaging the [egel-cassette](../egel-cassette) and [egel-tray](../egel-tray), plus a
+A blue-light box for running and imaging gels in the [egel-tray](../egel-tray), plus a
 blackout hood with an amber window for photographing the gel with an iPhone 17 Pro.
 
 It's a slim light box, 24 mm tall, with hood v2: 5.5 in tall, with cut-outs for the egel-tray's banana plugs and an
